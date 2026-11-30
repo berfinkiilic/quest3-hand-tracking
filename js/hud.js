@@ -1,0 +1,6 @@
+import * as THREE from 'three';
+export class HUD {
+  constructor(rig){this.canvas=document.createElement('canvas');this.canvas.width=512;this.canvas.height=128;this.ctx=this.canvas.getContext('2d');this.texture=new THREE.CanvasTexture(this.canvas);this.texture.colorSpace=THREE.SRGBColorSpace;this.mesh=new THREE.Mesh(new THREE.PlaneGeometry(.48,.12),new THREE.MeshBasicMaterial({map:this.texture,transparent:true,depthTest:false,depthWrite:false}));this.mesh.renderOrder=100;this.mesh.visible=false;rig.add(this.mesh);this.offset=new THREE.Vector3(0,-.39,-1.05);this.q=new THREE.Quaternion();this.last='';}
+  update(pose,text,sub){this.mesh.visible=true;const p=pose.transform.position,q=pose.transform.orientation;this.q.set(q.x,q.y,q.z,q.w);this.mesh.position.copy(this.offset).applyQuaternion(this.q).add(new THREE.Vector3(p.x,p.y,p.z));this.mesh.quaternion.copy(this.q);const key=text+'|'+sub;if(key===this.last)return;this.last=key;const c=this.ctx;c.clearRect(0,0,512,128);c.fillStyle='rgba(19,31,30,.85)';c.fillRect(0,0,512,128);c.fillStyle='#d5f5a0';c.font='bold 34px sans-serif';c.fillText(text,18,44,476);c.fillStyle='#fff';c.font='22px sans-serif';c.fillText(sub,18,90,476);this.texture.needsUpdate=true;}
+  hide(){this.mesh.visible=false;}
+}

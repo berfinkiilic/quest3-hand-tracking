@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field / 70 · Hand-tracked walkthrough</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<main id="app">
+  <section id="viewport" aria-label="3D architectural walkthrough">
+    <div class="scene-label"><span class="dot"></span> FIELD / 70 <small>ARCHITECTURAL WALKTHROUGH</small></div>
+    <div class="scene-hint">Eye-level view · Drag to look · W / A / D to move</div>
+  </section>
+  <aside>
+    <header><div class="eyebrow">INTERACTIVE SPATIAL STUDY / 01</div><h1>Walk with<br>your hands.</h1><p>One scene. Desktop and immersive VR.</p></header>
+    <div class="buttons"><button id="enter-vr" class="primary" disabled>Enter VR</button><button id="exit-vr" hidden>Exit VR</button><button id="reset">Reset position</button></div>
+    <label class="fallback"><input id="estimated-floor" type="checkbox"> Use estimated floor (only if floor mode fails)</label>
+    <p id="xr-message" class="message" role="status">Checking WebXR availability…</p>
+    <section class="panel"><div class="panel-heading">01 / HAND INPUT <span id="gesture">STOP</span></div>
+      <div class="preview" id="preview"><video id="video" autoplay muted playsinline></video><canvas id="landmarks"></canvas><div id="preview-empty">Camera off</div></div>
+      <div class="buttons"><button id="start-camera">Start camera</button><button id="stop-camera" disabled>Stop camera</button></div>
+      <p id="camera-message" class="message" role="status">Camera permission is only requested when you start it.</p>
+      <div class="gesture-list"><div><b>01</b> Thumb + index <strong>FORWARD</strong></div><div><b>02</b> Thumb + pinky <strong>RIGHT</strong></div><div><b>03</b> Thumb + ring <strong>LEFT</strong></div></div>
+      <p id="gesture-reason" class="small" aria-live="polite"></p><p class="small">Release to stop. One action at a time. After tracking loss, open your hands before pinching again.</p>
+    </section>
+    <section class="panel"><div class="panel-heading">02 / LOCOMOTION</div>
+      <label class="slider-label" for="walk">Walk speed <output id="walk-out"></output></label><input id="walk" type="range" min="0.2" max="2" step="0.1">
+      <label class="slider-label" for="turn">Turn speed <output id="turn-out"></output></label><input id="turn" type="range" min="15" max="100" step="5">
+      <p class="small">Keyboard with camera off: W / ↑ forward, A / ← left, D / → right. Drag to look. No collision physics.</p>
+    </section>
+    <section class="panel"><div class="panel-heading">03 / TELEMETRY</div><dl id="telemetry"><dt>Mode</dt><dd id="mode">Desktop</dd><dt>Tracked hands</dt><dd id="hands">0</dd><dt>Scale / source</dt><dd id="scale">—</dd><dt>Eye reference</dt><dd id="eye">—</dd><dt>Frame rate</dt><dd id="fps">—</dd><dt>Position (m)</dt><dd id="position">—</dd></dl><p id="asset-message" class="small"></p></section>
+    <p class="small footer">Keep a clear physical play area. Stop if you feel uncomfortable. Webcam frames are processed locally in your browser.</p>
+  </aside>
+</main>
+<noscript>This demo requires JavaScript.</noscript>
+<script type="module">
+import('./js/main.js').catch(error => {
+  console.error(error);
+  document.getElementById('xr-message').textContent = '3D startup failed. Check your internet connection, CDN access, and browser console: ' + error.message;
+  document.getElementById('start-camera').disabled = true;
+  document.getElementById('enter-vr').disabled = true;
+});
+</script>
+</body></html>
